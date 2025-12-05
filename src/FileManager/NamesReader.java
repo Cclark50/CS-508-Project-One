@@ -14,39 +14,47 @@ public class NamesReader implements AutoCloseable{
     }
 
     public List<Name> ReadFile(){
+        //Hashtable so we can insert and compare at near O(1) speed
+        //because I use chaining we only need to check about 1-3~ entries per insert
         HashTable<Name> names = new HashTable<Name>(10005);
 
+        //buffered reader because it's near impossible to realistically implement my own reading and writing from files without using java libraries
         try(BufferedReader br = new BufferedReader(new FileReader(_fileName))){
             String line;
             String[] split;
             while((line = br.readLine()) != null){
-                line = line.trim();
-                line = line.replaceAll("\\s+"," ");
-                line = line.replaceAll("[^a-zA-Z ]","");
-                split = line.split(" ");
+                line = line.trim(); //trim all spaces from the ends
+                line = line.replaceAll("\\s+"," "); //then replace all remaining whitespace with a single space
+                line = line.replaceAll("[^a-zA-Z ]",""); //then erase all special characters
+                split = line.split(" "); //get the first and last name
+                //if we don't have a real name
                 if(split.length > 2){
                     throw new RuntimeException("The name " + split[0] + " Has too many spaces.");
                 }
                 else if(split.length < 2){
                     throw new RuntimeException("The name " + split[0] + " has no spaces.");
                 }
+                //this block lowercases the entire string then only capitalizes the first letters
                 split[0] = split[0].toLowerCase();
                 split[1] = split[1].toLowerCase();
                 char firstchar = split[0].charAt(0);
                 char secondchar = split[1].charAt(0);
                 split[0] = split[0].replaceFirst(String.valueOf(firstchar), String.valueOf(Character.toUpperCase(firstchar)));
                 split[1] = split[1].replaceFirst(String.valueOf(secondchar), String.valueOf(Character.toUpperCase(secondchar)));
+                //add to the hashtable
                 names.add(new Name(split[0], split[1]));
             }
         }catch(Exception ex){
             throw new RuntimeException(ex);
         }
 
+        //create new name, set it to the internal name then return it
         List<Name> namesList = new List<Name>((Name[])names.ToArray(Name.class));
         _names = namesList;
         return namesList;
     }
 
+    //This is needed so we can use autocloseable so i can use this class in a try with resources block
     @Override
     public void close() throws Exception {
 

@@ -47,6 +47,7 @@ public class Name implements Comparable<Name> {
         return _firstName.hashCode() + _lastName.hashCode();
     }
 
+    //This comparison function sorts by last name first, then the first name if the lastnames are the same
     @Override
     public int compareTo(Name o) {
         int compareLastName = _lastName.compareTo(o.GetLastName());

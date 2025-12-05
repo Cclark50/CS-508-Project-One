@@ -25,26 +25,33 @@ public class HashTable<T extends Comparable<T>>{
     }
 
     public boolean add(T value) {
+        //get the hashcode and it's absolute value
         int hash = value.hashCode();
         hash = Math.abs(hash);
+        //then find the index
         int index = hash % _capacity;
+        //create the node to add to it
         HashTableNode<T> newNode = new HashTableNode<>(value);
+        //if this is the first node
         if (_table[index] == null) {
             _table[index] = newNode;
             _size++;
             return true;
         }
         else {
+            //check if the first node has an empty next
             HashTableNode<T> currNode = _table[index];
             if(currNode.GetValue().compareTo(value) == 0) {
                 return false;
             }
+            //then iterate through the nodes
             while (currNode.GetNext() != null) {
                 if (currNode.GetValue().compareTo(value) == 0) {
                     return false;
                 }
                 currNode = currNode.GetNext();
             }
+            //check if the last node has an empty next
             if(currNode.GetValue().compareTo(value) == 0) {
                 return false;
             }
@@ -54,10 +61,12 @@ public class HashTable<T extends Comparable<T>>{
         }
     }
 
+    //creates an array of the hashtable
     public T[] ToArray(Class<T> clazz) {
         @SuppressWarnings("unchecked")
         T[] array = (T[]) Array.newInstance(clazz, _size);
         int i = 0;
+        //goes through the table and adds all nodes to an array
         for (HashTableNode<T> node : _table) {
             if (node == null) {
                 continue;

@@ -29,6 +29,7 @@ public class Main {
         //mergeSort(names, Comparator.comparing(Name::GetFirstName));
         //mergeSort(names, Comparator.comparing(Name::GetLastName)); // Double comparing is 6ms
         mergeSort(names, Comparator.comparing(Name::GetLastName).thenComparing(Name::GetFirstName)); // But using thenComparing is 5ms
+        //with my custom List class i get a 7ms sort time
 
         long endTime = System.nanoTime();
         long elapsedTime = (endTime - startTime) / 1000000;
