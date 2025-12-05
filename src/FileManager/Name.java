@@ -27,7 +27,7 @@ public class Name implements Comparable<Name> {
 
     @Override
     public String toString() {
-        return _lastName + ", " + _firstName;
+        return _lastName + "," + _firstName;
     }
 
     @Override

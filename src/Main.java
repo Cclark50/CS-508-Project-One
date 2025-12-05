@@ -39,7 +39,7 @@ public class Main {
             System.out.println(name);
         }
 
-        NamesWriter writer = new NamesWriter("out.txt", names);
+        NamesWriter writer = new NamesWriter("out.csv", names);
         writer.WriteFile();
     }
 

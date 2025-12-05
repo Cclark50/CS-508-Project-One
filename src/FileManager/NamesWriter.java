@@ -16,6 +16,7 @@ public class NamesWriter {
 
     public void WriteFile(){
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(_fileName))){
+            bw.write("First Name,Last Name\n");
             for(Name name : _names){
                 bw.write(name + "\n");
             }
