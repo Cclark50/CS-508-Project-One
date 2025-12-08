@@ -1,8 +1,11 @@
 package FileManager.Utilities;
 
+//this array reflection import is necessary because creating arrays from generic
+//classes is a pain and feels unnecessary to build my own of for this project
 import java.lang.reflect.Array;
+import FileManager.Interfaces.IComparable;
 
-public class HashTable<T extends Comparable<T>>{
+public class HashTable<T extends IComparable<T>>{
 
     private HashTableNode[] _table;
     private int _capacity;
@@ -41,18 +44,18 @@ public class HashTable<T extends Comparable<T>>{
         else {
             //check if the first node has an empty next
             HashTableNode<T> currNode = _table[index];
-            if(currNode.GetValue().compareTo(value) == 0) {
+            if(currNode.GetValue().CompareTo(value) == 0) {
                 return false;
             }
             //then iterate through the nodes
             while (currNode.GetNext() != null) {
-                if (currNode.GetValue().compareTo(value) == 0) {
+                if (currNode.GetValue().CompareTo(value) == 0) {
                     return false;
                 }
                 currNode = currNode.GetNext();
             }
             //check if the last node has an empty next
-            if(currNode.GetValue().compareTo(value) == 0) {
+            if(currNode.GetValue().CompareTo(value) == 0) {
                 return false;
             }
             currNode.SetNext(newNode);
@@ -64,6 +67,7 @@ public class HashTable<T extends Comparable<T>>{
     //creates an array of the hashtable
     public T[] ToArray(Class<T> clazz) {
         @SuppressWarnings("unchecked")
+        //T[] array = (T[]) new Object[_size];
         T[] array = (T[]) Array.newInstance(clazz, _size);
         int i = 0;
         //goes through the table and adds all nodes to an array

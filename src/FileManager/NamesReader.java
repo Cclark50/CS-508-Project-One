@@ -1,6 +1,8 @@
 package FileManager;
 import FileManager.Utilities.List;
 import FileManager.Utilities.HashTable;
+//Necessary because reading from files in java without a library requires
+//A lot more work that would be reasonably required for this project
 import java.io.BufferedReader;
 import java.io.FileReader;
 
@@ -8,8 +10,11 @@ public class NamesReader implements AutoCloseable{
 
     private String _fileName;
     private List<Name> _names;
+    private int numNamesBefore;
+
 
     public NamesReader(String fileName){
+        numNamesBefore = 0;
         _fileName = fileName;
     }
 
@@ -23,6 +28,7 @@ public class NamesReader implements AutoCloseable{
             String line;
             String[] split;
             while((line = br.readLine()) != null){
+                numNamesBefore++;
                 line = line.trim(); //trim all spaces from the ends
                 line = line.replaceAll("\\s+"," "); //then replace all remaining whitespace with a single space
                 line = line.replaceAll("[^a-zA-Z ]",""); //then erase all special characters
@@ -59,4 +65,6 @@ public class NamesReader implements AutoCloseable{
     public void close() throws Exception {
 
     }
+
+    public int GetNamesBefore() { return numNamesBefore;}
 }

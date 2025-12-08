@@ -1,6 +1,7 @@
 package FileManager;
+import FileManager.Interfaces.IComparable;
 
-public class Name implements Comparable<Name> {
+public class Name implements IComparable<Name> {
     private String _firstName;
     private String _lastName;
 
@@ -49,7 +50,7 @@ public class Name implements Comparable<Name> {
 
     //This comparison function sorts by last name first, then the first name if the lastnames are the same
     @Override
-    public int compareTo(Name o) {
+    public int CompareTo(Name o) {
         int compareLastName = _lastName.compareTo(o.GetLastName());
         if(compareLastName != 0){
             return compareLastName;

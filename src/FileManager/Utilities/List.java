@@ -1,5 +1,7 @@
 package FileManager.Utilities;
 
+//using an iterator here because I don't personally want to build the iterator
+//class from scratch right now
 import java.util.Iterator;
 
 public class List<T> implements Iterable<T> {
@@ -32,8 +34,13 @@ public class List<T> implements Iterable<T> {
         _size = list.size();
     }
 
+    //proper copy of the array
     public T[] ToArray(){
-        return _list;
+        T[] out =  (T[]) new Object[_size];
+        for(int i = 0; i < _size; i++){
+            out[i] = _list[i];
+        }
+        return out;
     }
 
     public void set(int index, T value){
