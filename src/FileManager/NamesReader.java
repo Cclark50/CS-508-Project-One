@@ -1,6 +1,7 @@
 package FileManager;
 import FileManager.Utilities.List;
 import FileManager.Utilities.HashTable;
+import FileManager.Utilities.NameMinHeap;
 //Necessary because reading from files in java without a library requires
 //A lot more work that would be reasonably required for this project
 import java.io.BufferedReader;
@@ -10,12 +11,52 @@ public class NamesReader implements AutoCloseable{
 
     private String _fileName;
     private List<Name> _names;
+    private NameMinHeap _minHeap;
     private int numNamesBefore;
 
 
     public NamesReader(String fileName){
         numNamesBefore = 0;
         _fileName = fileName;
+    }
+
+    public NameMinHeap ReadFileHeap(){
+        NameMinHeap names = new NameMinHeap();
+        int count = 0;
+
+        //buffered reader because it's near impossible to realistically implement my own reading and writing from files without using java libraries
+        try(BufferedReader br = new BufferedReader(new FileReader(_fileName))){
+            String line;
+            String[] split;
+            while((line = br.readLine()) != null){
+                numNamesBefore++;
+                line = line.trim(); //trim all spaces from the ends
+                line = line.replaceAll("\\s+"," "); //then replace all remaining whitespace with a single space
+                line = line.replaceAll("[^a-zA-Z ]",""); //then erase all special characters
+                split = line.split(" "); //get the first and last name
+                //if we don't have a real name
+                if(split.length > 2){
+                    throw new RuntimeException("The name " + split[0] + " Has too many spaces.");
+                }
+                else if(split.length < 2){
+                    throw new RuntimeException("The name " + split[0] + " has no spaces.");
+                }
+                //this block lowercases the entire string then only capitalizes the first letters
+                split[0] = split[0].toLowerCase();
+                split[1] = split[1].toLowerCase();
+                char firstchar = split[0].charAt(0);
+                char secondchar = split[1].charAt(0);
+                split[0] = split[0].replaceFirst(String.valueOf(firstchar), String.valueOf(Character.toUpperCase(firstchar)));
+                split[1] = split[1].replaceFirst(String.valueOf(secondchar), String.valueOf(Character.toUpperCase(secondchar)));
+                //add to the hashtable
+                names.Add(new Name(split[0], split[1]));
+            }
+        }catch(Exception ex){
+            throw new RuntimeException(ex);
+        }
+        _minHeap = names;
+        names.BuildMinHeap();
+        return names;
     }
 
     public List<Name> ReadFile(){

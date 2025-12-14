@@ -2,11 +2,31 @@ import FileManager.Name;
 import FileManager.NamesReader;
 import FileManager.NamesWriter;
 import FileManager.Utilities.List;
+import FileManager.Utilities.NameMinHeap;
 import FileManager.Utilities.Sort;
+
+import java.io.IOException;
 
 
 public class Main {
     public static void main(String args[]){
+        String inFile = "AttendeeList.txt";
+        NameMinHeap names = new NameMinHeap();
+        try(NamesReader re = new NamesReader(inFile)){
+            names = re.ReadFileHeap();
+        }catch (Exception ex){
+            ex.printStackTrace();
+        }
+        int size = names.Size();
+        for(int i = 0; i < size; i++){
+            names.ExtractMin();
+        }
+        System.out.println(names.Size());
+        names.PrintAll();
+
+    }
+
+    public static void OldMain(String args[]){
         int numNamesBefore = 0;
         List<Name> names = null;
         List<Name> namesIS = null;
