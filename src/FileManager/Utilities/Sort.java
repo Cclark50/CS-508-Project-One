@@ -47,13 +47,27 @@ public class Sort {
         }
     }
 
+    public static void InsertionSortString(String arr[]){
+        for(int i = 1; i < arr.length; i++){
+            int j = i;
+            while(j > 0 && arr[j].compareTo(arr[j-1]) < 0){
+                String temp = arr[j];
+                arr[j] = arr[j-1];
+                arr[j-1] = temp;
+                j--;
+            }
+        }
+    }
+
     public static <T extends IComparable<T>> void QuickSortInPlace(List<T> list, int a, int b){
+        System.out.println("QuickSortInPlace");
         if (a >= b) return;
         T pivot = list.get(b);
         T temp;
         int left = a;
         int right = b - 1;
         while (left <= right){
+            //System.out.println("while loop");
             while(left <= right && list.get(left).CompareTo(pivot) < 0){
                 left++;
             }
@@ -64,6 +78,8 @@ public class Sort {
                 temp = list.get(left);
                 list.set(left, list.get(right));
                 list.set(right, temp);
+                left++;
+                right--;
             }
         }
         temp = list.get(left);

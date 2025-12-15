@@ -79,9 +79,9 @@ public class NameMinHeap {
 
    public void BuildMinHeap(){
       //leaves = A[floor(n/2)+1] to A[n] https://www.youtube.com/watch?v=pAU21g-jBiE
-      int leaves = (int)_count/2 - 1;
+      //int leaves = (int)_count/2 - 1;
 
-      for(int i = leaves; i >= 0; i--){
+      for(int i = _count; i >= 0; i--){
          MinHeapify(i);
       }
    }

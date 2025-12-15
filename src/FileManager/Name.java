@@ -10,6 +10,12 @@ public class Name implements IComparable<Name> {
         _lastName = lastName;
     }
 
+    public Name(String[] name){
+        _firstName = name[0];
+        _lastName = name[1];
+        //System.out.println(this.toString());
+    }
+
     public String GetFirstName(){
         return _firstName;
     }
