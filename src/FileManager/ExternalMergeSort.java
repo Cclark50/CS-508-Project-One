@@ -190,7 +190,7 @@ public class ExternalMergeSort {
 
     //class so i can tie names to indexes so when i sort
     //the merge list, i can keep track of which reader to read from
-    private class FileTracker{
+    public class FileTracker{
 
         int index;
         String name;
