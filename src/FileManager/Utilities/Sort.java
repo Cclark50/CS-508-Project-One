@@ -60,7 +60,6 @@ public class Sort {
     }
 
     public static <T extends IComparable<T>> void QuickSortInPlace(List<T> list, int a, int b){
-        System.out.println("QuickSortInPlace");
         if (a >= b) return;
         T pivot = list.get(b);
         T temp;

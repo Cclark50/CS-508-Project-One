@@ -46,14 +46,14 @@ public class ExternalMergeSort {
     }
 
     private void MergeSortedRuns(){
-        //String[] arr = new String[_numChunks];
         int curr = 0;
         FileTracker[] arr = new FileTracker[_numChunks];
         BufferedReader[] readerArr = new BufferedReader[_numChunks];
-        String currWritten = "";
+        String currWritten = ""; //keep track of which name we're writing so we can ignore dupes
         //initialize the arr with each of the first element of each temp file
         for(int i = 0; i < _numChunks; i++){
             try{
+                //create an array of buffered readers
                 readerArr[i] = new BufferedReader(new FileReader(_tempFiles.get(i)));
                 arr[i] = new FileTracker(readerArr[i].readLine(), i);
             }catch (Exception ex){
@@ -64,14 +64,13 @@ public class ExternalMergeSort {
         InsertionSortFT(arr);
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(_outputFile))){
             bw.write("Last Name,First Name\n");
-            while(curr < _total){
+            while(curr < _total - 1){
                 curr++;
+                //since we're sorting the list each time, we just need the smallest value
                 int index = arr[0].index;
                 String name = arr[0].name;
-                if(name == null){
-                    break;
-                }
                 String next = readerArr[index].readLine();
+                //don't write duplicate names
                 if(!name.equals(currWritten)){
                     currWritten = name;
                     bw.write(name + "\n");
@@ -82,6 +81,7 @@ public class ExternalMergeSort {
         }catch (Exception ex){
             ex.printStackTrace();
         }
+        //then close the readers
         for(int i = 0; i < _numChunks; i++){
             try{
                 readerArr[i].close();
@@ -91,6 +91,7 @@ public class ExternalMergeSort {
         }
     }
 
+    //cleans up the temp files we used to create the merged file
     private void Cleanup(){
         for(int i = 0; i < _numChunks; i++){
             Path path = Paths.get(_tempFiles.get(i));
@@ -102,8 +103,9 @@ public class ExternalMergeSort {
         }
     }
 
+    //creates a series of sorted files
     private void CreateSortedRuns(){
-        System.out.println("Creating sorted runs");
+        //System.out.println("Creating sorted runs");
         String line;
         String[] sanitizedName = null;
         List<Name> names = new List<Name>(_chunkSize);
@@ -143,6 +145,7 @@ public class ExternalMergeSort {
         }
     }
 
+    //Sanitizes a name removing any special characters and extra spaces
     private String[] SanitizeName(String line){
         line = line.trim(); //trim all spaces from the ends
         line = line.replaceAll("\\s+"," "); //then replace all remaining whitespace with a single space
@@ -165,6 +168,7 @@ public class ExternalMergeSort {
         return split;
     }
 
+    //insertion sort dedicated to my file tracker
     public static void InsertionSortFT(FileTracker arr[]){
         for(int i = 1; i < arr.length; i++){
             int j = i;
@@ -177,12 +181,15 @@ public class ExternalMergeSort {
         }
     }
 
+    //comparison so i can check for null names
     private static int CompareFileTrackers(FileTracker a, FileTracker b){
         if(a.getName() == null) return 1;
         if(b.getName() == null) return -1;
         return a.getName().compareTo(b.getName());
     }
 
+    //class so i can tie names to indexes so when i sort
+    //the merge list, i can keep track of which reader to read from
     private class FileTracker{
 
         int index;
