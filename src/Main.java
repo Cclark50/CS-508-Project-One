@@ -3,22 +3,28 @@ import FileManager.Name;
 import FileManager.NamesReader;
 import FileManager.NamesWriter;
 import FileManager.Utilities.List;
-import FileManager.Utilities.NameMinHeap;
 import FileManager.Utilities.Sort;
 
-import java.io.IOException;
 
 
 public class Main {
     public static void main(String args[]){
         String inFile = "AttendeeList.txt";
         String outFile = "mergeout.csv";
+
+        long startTime = System.nanoTime();
         try{
             ExternalMergeSort sort = new ExternalMergeSort(inFile, outFile);
             sort.Run();
         }catch (Exception ex){
             ex.printStackTrace();
         }
+
+        long endTime = System.nanoTime();
+        long elapsedTime = (endTime - startTime) / 1000000;
+
+        System.out.println("External Merge Sort Time: " + elapsedTime + " ms");
+
         OldMain(null);
 
     }
@@ -42,28 +48,15 @@ public class Main {
         namesIS = new List<Name>(names);
         namesQS = new List<Name>(names);
 
-        for(Name name : names){
-            System.out.println(name);
-        }
 
         long startTime = System.nanoTime();
 
 
-        // This uses timsort and I should use my own sorting algo for this
-        //names.sort(Comparator.comparing(Name::GetFirstName));
-        //names.sort(Comparator.comparing(Name::GetLastName));
-
-        //mergeSort(names, Comparator.comparing(Name::GetFirstName));
-        //mergeSort(names, Comparator.comparing(Name::GetLastName)); // Double comparing is 6ms
-        //mergeSort(names, Comparator.comparing(Name::GetLastName).thenComparing(Name::GetFirstName)); // But using thenComparing is 5ms
         Sort.mergeSort(names); //With a custom IComparator interface I get a 4ms sort time
 
         long endTime = System.nanoTime();
         long elapsedTime = (endTime - startTime) / 1000000;
 
-        for(Name name : names){
-            System.out.println(name);
-        }
         System.out.println("Merge Sort Time: " + elapsedTime + " ms");
 
         startTime = System.nanoTime();

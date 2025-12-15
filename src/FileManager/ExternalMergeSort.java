@@ -14,9 +14,7 @@ public class ExternalMergeSort {
 
     private int _chunkSize = 1000;
     private int _count = 0;
-    private int _currChunk = 0;
     private int _numChunks = 0;
-    private int _runCounter = 0;
     private int _total = 0;
 
     private String _inputFile;
@@ -47,28 +45,25 @@ public class ExternalMergeSort {
 
     private void MergeSortedRuns(){
         int curr = 0;
-        //FileTracker[] arr = new FileTracker[_numChunks];
+        //using a min heap because it's far faster than using insertion sort on a small array
+        //n number of times, once for each element
         FTMinHeap heap = new FTMinHeap(_numChunks);
         BufferedReader[] readerArr = new BufferedReader[_numChunks];
         String currWritten = ""; //keep track of which name we're writing so we can ignore dupes
-        //initialize the arr with each of the first element of each temp file
         for(int i = 0; i < _numChunks; i++){
             try{
                 //create an array of buffered readers
                 readerArr[i] = new BufferedReader(new FileReader(_tempFiles.get(i)));
-                //arr[i] = new FileTracker(readerArr[i].readLine(), i);
                 heap.Add(new FileTracker(readerArr[i].readLine(), i));
             }catch (Exception ex){
                 ex.printStackTrace();
             }
         }
-        //sort the list initially
-        //InsertionSortFT(arr);
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(_outputFile))){
             bw.write("Last Name,First Name\n");
             while(curr < _total - 1){
                 curr++;
-                //since we're sorting the list each time, we just need the smallest value
+                //we only want the smallest value, so a min heap is perfect
                 FileTracker currTracker = heap.ExtractMin();
                 int index = currTracker.getIndex();
                 String name = currTracker.getName();
@@ -78,9 +73,10 @@ public class ExternalMergeSort {
                     currWritten = name;
                     bw.write(name + "\n");
                 }
-                //arr[0] = new FileTracker(next, index);
-                heap.Add(new FileTracker(next, index));
-                //InsertionSortFT(arr);
+                //don't add null names
+                if(next != null){
+                    heap.Add(new FileTracker(next, index));
+                }
             }
         }catch (Exception ex){
             ex.printStackTrace();
