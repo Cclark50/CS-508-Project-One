@@ -42,6 +42,7 @@ public class FTMinHeap {
                 FileTracker temp = _arr[index];
                 _arr[index] = _arr[parent];
                 _arr[parent] = temp;
+                index = parent;
             }else{
                 break;
             }

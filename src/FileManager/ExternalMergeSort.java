@@ -47,7 +47,8 @@ public class ExternalMergeSort {
 
     private void MergeSortedRuns(){
         int curr = 0;
-        FileTracker[] arr = new FileTracker[_numChunks];
+        //FileTracker[] arr = new FileTracker[_numChunks];
+        FTMinHeap heap = new FTMinHeap(_numChunks);
         BufferedReader[] readerArr = new BufferedReader[_numChunks];
         String currWritten = ""; //keep track of which name we're writing so we can ignore dupes
         //initialize the arr with each of the first element of each temp file
@@ -55,28 +56,31 @@ public class ExternalMergeSort {
             try{
                 //create an array of buffered readers
                 readerArr[i] = new BufferedReader(new FileReader(_tempFiles.get(i)));
-                arr[i] = new FileTracker(readerArr[i].readLine(), i);
+                //arr[i] = new FileTracker(readerArr[i].readLine(), i);
+                heap.Add(new FileTracker(readerArr[i].readLine(), i));
             }catch (Exception ex){
                 ex.printStackTrace();
             }
         }
         //sort the list initially
-        InsertionSortFT(arr);
+        //InsertionSortFT(arr);
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(_outputFile))){
             bw.write("Last Name,First Name\n");
             while(curr < _total - 1){
                 curr++;
                 //since we're sorting the list each time, we just need the smallest value
-                int index = arr[0].index;
-                String name = arr[0].name;
+                FileTracker currTracker = heap.ExtractMin();
+                int index = currTracker.getIndex();
+                String name = currTracker.getName();
                 String next = readerArr[index].readLine();
                 //don't write duplicate names
                 if(!name.equals(currWritten)){
                     currWritten = name;
                     bw.write(name + "\n");
                 }
-                arr[0] = new FileTracker(next, index);
-                InsertionSortFT(arr);
+                //arr[0] = new FileTracker(next, index);
+                heap.Add(new FileTracker(next, index));
+                //InsertionSortFT(arr);
             }
         }catch (Exception ex){
             ex.printStackTrace();
@@ -113,7 +117,7 @@ public class ExternalMergeSort {
             while((line = br.readLine()) != null){
                 _count++;
                 _total++;
-                System.out.println("total: " + _total);
+                //System.out.println("total: " + _total);
                 try{
                     sanitizedName = SanitizeName(line);
                 }catch (Exception ex){
