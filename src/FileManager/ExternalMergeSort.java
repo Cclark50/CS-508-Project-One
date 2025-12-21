@@ -50,6 +50,7 @@ public class ExternalMergeSort {
         FTMinHeap heap = new FTMinHeap(_numChunks);
         BufferedReader[] readerArr = new BufferedReader[_numChunks];
         String currWritten = ""; //keep track of which name we're writing so we can ignore dupes
+        int currDupes = 0;
         for(int i = 0; i < _numChunks; i++){
             try{
                 //create an array of buffered readers
@@ -60,7 +61,7 @@ public class ExternalMergeSort {
             }
         }
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(_outputFile))){
-            bw.write("Last Name,First Name\n");
+            bw.write("Last Name,First Name,Total\n");
             while(curr < _total - 1){
                 curr++;
                 //we only want the smallest value, so a min heap is perfect
@@ -68,10 +69,17 @@ public class ExternalMergeSort {
                 int index = currTracker.getIndex();
                 String name = currTracker.getName();
                 String next = readerArr[index].readLine();
-                //don't write duplicate names
-                if(!name.equals(currWritten)){
+                if(currWritten.equals("")){
                     currWritten = name;
-                    bw.write(name + "\n");
+                    currDupes = 1;
+                }
+                //don't write duplicate names
+                else if(name.equals(currWritten)){
+                    currDupes++;
+                }else{
+                    bw.write(currWritten + "," + currDupes + "\n");
+                    currWritten = name;
+                    currDupes = 1;
                 }
                 //don't add null names
                 if(next != null){
